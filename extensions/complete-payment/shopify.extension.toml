@@ -1,0 +1,16 @@
+api_version = "2026-10"
+
+[[extensions]]
+name = "Complete payment"
+description = "Thank-you page button for orders paid with the Cryptocurrency method"
+handle = "complete-payment"
+type = "ui_extension"
+
+[[extensions.targeting]]
+module = "./src/ThankYou.jsx"
+target = "purchase.thank-you.block.render"
+
+[extensions.capabilities]
+api_access = false
+# fetch() to the connector. Enable it once per app: Dev Dashboard > app > Settings > Access requests.
+network_access = true

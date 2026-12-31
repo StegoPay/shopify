@@ -1,0 +1,16 @@
+{
+  "name": "crypto-payments-shopify",
+  "private": true,
+  "version": "0.1.0",
+  "license": "UNLICENSED",
+  "workspaces": [
+    "extensions/*"
+  ],
+  "scripts": {
+    "test": "node --test tests/",
+    "deploy": "shopify app deploy"
+  },
+  "devDependencies": {
+    "@shopify/cli": "^5"
+  }
+}

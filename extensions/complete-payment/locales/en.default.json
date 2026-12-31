@@ -1,0 +1,9 @@
+{
+  "title": "Complete your payment",
+  "body": "You chose to pay with cryptocurrency. Your order is confirmed once the payment arrives.",
+  "button": "Complete payment",
+  "test": "Test mode: no real coins are needed.",
+  "confirming": "Payment received. Waiting for network confirmations.",
+  "paid": "Payment received. Thank you!",
+  "error": "Crypto payment isn't available right now. Please refresh this page in a few minutes."
+}

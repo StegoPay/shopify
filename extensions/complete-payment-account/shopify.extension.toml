@@ -1,0 +1,15 @@
+api_version = "2026-10"
+
+[[extensions]]
+name = "Complete payment (order status)"
+description = "Order status page button for orders paid with the Cryptocurrency method"
+handle = "complete-payment-account"
+type = "ui_extension"
+
+[[extensions.targeting]]
+module = "./src/OrderStatus.jsx"
+target = "customer-account.order-status.block.render"
+
+[extensions.capabilities]
+api_access = false
+network_access = true

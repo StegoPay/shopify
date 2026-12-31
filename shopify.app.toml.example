@@ -1,0 +1,25 @@
+# One app per store (custom distribution allows a single store). scripts/new-store.sh fills this in as
+# shopify.app.<store>.toml; `npx shopify app deploy --config <store>` releases it with both extensions.
+name = "APP_NAME"
+client_id = "CLIENT_ID"
+handle = "APP_HANDLE"
+application_url = "BACKEND_URL/shopify/app"
+embedded = false
+
+[access_scopes]
+# read_orders: find the order the buyer is paying for. write_orders: orderMarkAsPaid, tags and the order note.
+scopes = "read_orders,write_orders"
+
+[auth]
+redirect_urls = [ "BACKEND_URL/shopify/auth/callback" ]
+
+[webhooks]
+api_version = "2026-10"
+
+[[webhooks.subscriptions]]
+topics = [ "app/uninstalled" ]
+compliance_topics = [ "customers/redact", "customers/data_request", "shop/redact" ]
+uri = "BACKEND_URL/shopify/webhooks"
+
+[build]
+automatically_update_urls_on_dev = false

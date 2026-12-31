@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.shopify/
+# one config per merchant's app, made by scripts/new-store.sh (client ids aren't secret, but they're per store)
+shopify.app.*.toml
+!shopify.app.toml.example
+.env
+.DS_Store
