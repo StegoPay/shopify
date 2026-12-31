@@ -2,7 +2,7 @@
   "name": "complete-payment",
   "private": true,
   "version": "0.1.0",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "dependencies": {
     "preact": "^10.10.x",
     "@preact/signals": "^2.3.x",
