@@ -1,5 +1,7 @@
 # Crypto payments for Shopify
 
+> **Beta.** Tested end to end against StegoPay in test mode on a Shopify development store, not yet with real money. Start in test mode and tell us what breaks.
+
 Lets a Shopify store take crypto through StegoPay's hosted checkout. Non-custodial: the money goes to wallets whose keys are on the merchant's own server (their StegoPay signer). StegoPay keeps only the store's Admin API token, encrypted.
 
 ## How it works
@@ -36,7 +38,7 @@ Other currencies are converted to US dollars with the European Central Bank's da
 1. Open the install link we send and click **Install**. Shopify opens a page that says **Connected**.
 2. In Shopify admin, go to **Settings › Payments**. Under **Manual payment methods**, click **Add manual payment method › Create custom payment method**.
    - **Custom payment method name:** `Cryptocurrency`. The name must contain "Cryptocurrency".
-   - **Additional details:** "Pay with USDT, USDC, BTC and more after placing your order."
+   - **Additional details:** "Pay with USDT, USDC, BTC and more after placing your order. Powered by StegoPay." (Keep or drop the last sentence as you like.)
    - **Payment instructions:** "Click Complete payment on the next page to pay."
    - Click **Activate**.
 3. Go to **Settings › Checkout › Customize**. In the page menu at the top, pick **Thank you**, click **Add app block** and choose **Complete payment**. Then pick **Order status**, add **Complete payment (order status)**, and click **Save**.
@@ -50,7 +52,7 @@ All of this happens in StegoPay's Dev Dashboard organisation (dev.shopify.com, s
 2. Open the app, then **Settings**:
    - Copy the **Client ID** and **Client secret**.
    - **Access requests › Network access › Enable network access**. This is granted at once.
-   - **Access requests › Protected customer data access › Manage**. Select **Customer data** with the reason "Find the order the buyer is paying for and mark it paid", then **Request access**. Level 1 is enough: we read no names, emails, addresses or phone numbers.
+   - **Access requests › Protected customer data access › Manage**. Select **Customer data** with the reason "Find the order the buyer is paying for and mark it paid", then **Request access**. Level 1 is enough: we read no names, emails, addresses or phone numbers. Without this approval Shopify refuses the order's status-page link; payments still work, but after paying the buyer isn't sent back to their order page.
    - **IP allowlist**: assign the org's network policy that allows the engine's outbound IP. Create the policy once (**Create policy › Add rule › IP address**) and add each new app to it. This is required for custom apps installed outside our organisation since 1 Jan 2027.
 3. Connect the store to the merchant's StegoPay account (test or live tenant id):
    ```
@@ -87,3 +89,7 @@ Both extensions are Preact with Polaris web components on API version 2026-10. `
 | `GET /shopify/auth/callback` | redirect URL: swaps the code for an expiring offline token (`expiring=1`) and stores it encrypted |
 | `POST /shopify/v1/order` | the extensions: session-token auth (HS256 with the app secret), returns `pay` / `confirming` / `paid` / `wait` / `none` |
 | `POST /shopify/webhooks` | `app/uninstalled` (forgets the tokens) and the privacy topics (HMAC-checked) |
+
+## License
+
+MIT. See [LICENSE](LICENSE).
